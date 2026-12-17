@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic2395SchemeEntry } from './Isic2395SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AuditLedgerEntry {
+export namespace Isic2395Receipt {
   export type PropertyKeys =
-    | 'actionType'
-    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImmutable'
-    | 'payloadHash'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditedBatch: ProductionBatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2395SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ActorId'
-     */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace AuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace AuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isImmutable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'ReceiptId'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace AuditLedgerEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AuditLedgerEntry, AuditLedgerEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2395Receipt, Isic2395Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
-  > = $Osdk.Instance<AuditLedgerEntry, OPTIONS, K>;
+    K extends keyof Isic2395Receipt.Props = keyof Isic2395Receipt.Props,
+  > = $Osdk.Instance<Isic2395Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
+    K extends keyof Isic2395Receipt.Props = keyof Isic2395Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AuditLedgerEntry extends $ObjectTypeDefinition {
+export interface Isic2395Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AuditLedgerEntry';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2395Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AuditLedgerEntry.ObjectSet;
-    props: AuditLedgerEntry.Props;
-    linksType: AuditLedgerEntry.Links;
-    strictProps: AuditLedgerEntry.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AuditLedgerEntry';
-    description: 'An append-only audit record capturing an action taken by the ConcreteAdvisor actor.';
-    displayName: 'Audit Ledger Entry';
+    objectSet: Isic2395Receipt.ObjectSet;
+    props: Isic2395Receipt.Props;
+    linksType: Isic2395Receipt.Links;
+    strictProps: Isic2395Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2395Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2395.';
+    displayName: 'ISIC-2395 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedBatch: $ObjectMetadata.Link<ProductionBatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2395SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ActorId'
-       */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
+       *   display name: 'OntologyVerificationState'
        */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'ReceiptId'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AuditLedgerEntry';
+    rid: 'ri.Isic2395Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AuditLedgerEntry = {
+export const Isic2395Receipt = {
   type: 'object',
-  apiName: 'AuditLedgerEntry',
+  apiName: 'Isic2395Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AuditLedgerEntry',
+    rid: 'ri.Isic2395Receipt',
   },
-} satisfies AuditLedgerEntry & { internalDoNotUseMetadata: { rid: string } } as AuditLedgerEntry;
+} satisfies Isic2395Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2395Receipt;
